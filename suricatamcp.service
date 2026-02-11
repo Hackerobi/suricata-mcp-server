@@ -1,0 +1,19 @@
+[Unit]
+Description=SuricataMCP - Suricata IDS/IPS MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/obi1/Documents/Docker_Projects/Suricata_MCP
+ExecStart=/home/obi1/Documents/Docker_Projects/Suricata_MCP/.venv/bin/python /home/obi1/Documents/Docker_Projects/Suricata_MCP/server.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Environment
+EnvironmentFile=-/home/obi1/Documents/Docker_Projects/Suricata_MCP/.env
+
+[Install]
+WantedBy=multi-user.target
